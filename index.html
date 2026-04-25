@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpeedRunsLive Brasil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">SRL<span>Brasil</span></a>
+  <div class="nav-links">
+    <a href="pages/games.html">Jogos</a>
+    <a href="pages/races.html">Races</a>
+    <a href="pages/create-race.html">+ Nova Race</a>
+    <div id="nav-user-area"></div>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>🏁 SpeedRunsLive Brasil</h1>
+  <p>A plataforma brasileira de speedrun ao vivo. Assista, compita e mostre quem é o mais rápido!</p>
+
+  <div class="live-container">
+    <span class="live-badge">● AO VIVO</span>
+    <iframe id="twitch-frame"
+      src="https://player.twitch.tv/?channel=speedrunslive&parent=localhost&autoplay=false"
+      allowfullscreen>
+    </iframe>
+    <div class="twitch-input-area">
+      <input id="twitch-channel-input" type="text" placeholder="Digite o canal da Twitch para assistir...">
+      <button id="load-channel-btn" class="btn btn-accent">Carregar</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Races Recentes</div>
+  <div class="grid" id="races-container"></div>
+  <br>
+  <a href="pages/races.html" class="btn btn-outline">Ver Todas as Races →</a>
+</div>
+
+<div class="section">
+  <div class="section-title">Quer competir?</div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="pages/register.html" class="btn btn-primary">Criar Conta</a>
+    <a href="pages/create-race.html" class="btn btn-accent">Criar uma Race</a>
+    <a href="pages/games.html" class="btn btn-outline">Ver Jogos</a>
+  </div>
+</div>
+
+<script src="data/db.js"></script>
+<script src="app.js"></script>
+<script>
+  updateNavUser();
+  initTwitchInput();
+  renderRaceCards('races-container');
+</script>
+</body>
+</html>
